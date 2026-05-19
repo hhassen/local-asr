@@ -1,0 +1,11 @@
+--extra-index-url https://download.pytorch.org/whl/cu124
+
+torch==2.6.0+cu124
+torchaudio==2.6.0+cu124
+
+transformers>=4.45
+numpy>=1.26
+scipy
+
+qwen-asr
+pyannote.audio==3.4.0

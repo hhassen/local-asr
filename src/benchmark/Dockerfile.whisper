@@ -1,0 +1,29 @@
+FROM nvidia/cuda:12.1.1-cudnn8-runtime-ubuntu22.04
+
+ENV DEBIAN_FRONTEND=noninteractive
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    ffmpeg \
+    python3 python3-pip python3-venv \
+    git \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install PyTorch (CUDA 12.1 build)
+RUN pip3 install --no-cache-dir --upgrade pip \
+ && pip3 install --no-cache-dir \
+    torch==2.2.2 --index-url https://download.pytorch.org/whl/cu121
+
+# Install Transformers + Whisper deps
+RUN pip3 install --no-cache-dir \
+    transformers==4.42.4 \
+    accelerate==0.33.0 \
+    safetensors==0.4.3
+
+# Install common deps
+COPY requirements.txt /app/requirements.txt
+RUN pip3 install --no-cache-dir -r /app/requirements.txt
+
+COPY run_bench.py /app/run_bench.py
+WORKDIR /app
+
+# Default: show help
+CMD ["python3", "run_bench.py", "--help"]

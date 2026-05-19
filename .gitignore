@@ -1,0 +1,10 @@
+__pycache__/
+.venv/
+outputs/
+work/
+
+.env
+src/transcriber/tests/test_audio.py
+
+src/transcriber/transcriber.egg-info
+pyvenv.cfg

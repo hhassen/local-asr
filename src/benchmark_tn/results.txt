@@ -1,0 +1,7 @@
+=== RESULTS ===
+
+Qwen3-ASR-0.6B
+  WER: 0.590
+  CER: 0.227
+
+  
