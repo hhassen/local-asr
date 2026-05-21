@@ -81,9 +81,13 @@ def _load_qwen(model_id: str, device: str):
         device_map=device_map,
         max_new_tokens=2048,
 
-        # This is what enables word-level timestamps (need ForcedAligner):
-        forced_aligner="Qwen/Qwen3-ForcedAligner-0.6B",
-        # forced_aligner_kwargs=dict(dtype=dtype, device_map=device_map), # forced-aligner does not support Arabic language
+        # ForcedAligner intentionally NOT loaded. The aligner adds ~1.7 GB on disk
+        # and roughly the same in RAM, but infer_qwen.py calls transcribe() with
+        # return_time_stamps=False because alignment is not supported for Arabic
+        # (see infer_qwen.py:38). Re-enable by uncommenting the line below — and
+        # flip return_time_stamps to True in infer_qwen.py — when you need
+        # word-level timestamps on a supported language.
+        # forced_aligner="Qwen/Qwen3-ForcedAligner-0.6B",
     )
 
     print(f"[model] loaded '{model_id}' (qwen) on {device_map}")
