@@ -53,6 +53,45 @@ For diarization you also need:
 
 ---
 
+## Install via Docker (recommended on macOS)
+
+A `Dockerfile` lives in this directory. CPU-only — Apple Silicon's Metal
+GPU is not exposed inside Docker Desktop, so MPS is unavailable in the
+container. Use this for portability; for max speed on a Mac, install
+natively (above) so MPS kicks in.
+
+```bash
+# From repo root
+docker build -t local-transcriber src/transcriber
+
+# Run — mount a host dir at /work so audio in / outputs out cross the boundary
+mkdir -p work
+cp /path/to/audio.mp3 work/
+
+docker run --rm \
+  -v "$PWD/work:/work" \
+  local-transcriber /work/audio.mp3
+
+# With diarization (needs HF_TOKEN — see "Install" above for the gated repos)
+docker run --rm \
+  -v "$PWD/work:/work" \
+  -e HF_TOKEN=hf_xxxxxxxxxxxxxxxxx \
+  local-transcriber /work/audio.mp3 --diarize --num-speakers 2
+```
+
+Notes:
+
+- `HF_HOME` is set to `/work/.hf-cache` inside the container, so model
+  downloads (Qwen3-ASR-0.6B is ~1.2 GB, pyannote ~500 MB) persist on the
+  host bind mount across runs.
+- The container `ENTRYPOINT` is `python /app/main.py` — anything after the
+  image name is forwarded as CLI args.
+- The `omnilingual-asr` install is commented out in the Dockerfile because
+  of the `infer_omniasr` import bug (see root README issue #1). Uncomment
+  the line and rebuild only after that file rename is applied.
+
+---
+
 ## Usage
 
 ```

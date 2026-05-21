@@ -1,0 +1,39 @@
+# Build artefacts
+**/__pycache__/
+**/*.pyc
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# Local venvs
+.venv/
+venv/
+pyvenv.cfg
+
+# Runtime artefacts that should never end up in the image
+work/
+outputs/
+*.checkpoint.json
+*.diarization.json
+*.srt
+*.vtt
+*.txt
+*.jsonl
+*.json
+*.mp3
+*.wav
+*.m4a
+*.aac
+*.flac
+
+# Editor / OS noise
+.idea/
+.vscode/
+.DS_Store
+
+# Tests (ignored from image; .gitignore already excludes the file)
+tests/
+
+# Docs and metadata — not needed inside the image
+README.md
